@@ -15,6 +15,7 @@ A aplicação permite explorar coleções, visualizar detalhes das peças e simu
 - Layout responsivo para computadores, tablets e celulares.
 
 ### Painel administrativo
+- Perfil demonstrativo de acesso somente leitura, sem permissões para cadastrar, editar, excluir ou enviar imagens.
 - Acesso protegido por autenticação.
 - Cadastro de produtos.
 - Edição e exclusão de produtos.
@@ -142,6 +143,13 @@ Acesse:
 - Login administrativo: http://localhost:3000/admin/login
 
 Para acessar o painel administrativo, é necessário possuir uma conta previamente cadastrada.
+
+#### Acesso demonstrativo somente leitura
+
+- E-mail: `visitante@monizejoias.com`
+- Senha: `MonizeLeitura#2026`
+
+Esse perfil permite visualizar indicadores e produtos, mas não pode realizar alterações. Para criar ou atualizar a conta demonstrativa no banco configurado, execute `npm run db:seed:demo` após aplicar as migrations.
 
 ### 6. Build de produção
 
