@@ -102,6 +102,12 @@ export default function LoginAdmin() {
             </p>
           )}
 
+          <div className="rounded-xl border border-[#dfd2bd] bg-[#fdfbf8] p-4 text-sm text-[#6f5937]">
+            <strong className="block">Acesso demonstrativo — somente leitura</strong>
+            <span className="mt-2 block">E-mail: visitante@monizejoias.com</span>
+            <span className="block">Senha: MonizeLeitura#2026</span>
+          </div>
+
           <button
             type="submit"
             disabled={carregando}
