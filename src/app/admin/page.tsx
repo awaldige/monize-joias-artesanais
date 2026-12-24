@@ -12,6 +12,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
   const administrador = await exigirAdministrador();
+  const somenteLeitura = administrador.role === "DEMO_READONLY";
 
   const [
     totalProdutos,
@@ -71,6 +72,12 @@ export default async function AdminPage() {
       </header>
 
       <section className="mx-auto max-w-7xl px-6 py-10">
+        {somenteLeitura && (
+          <div className="mb-8 rounded-2xl border border-[#dfd2bd] bg-[#fffaf1] p-5 text-sm text-[#6f5937]">
+            <strong className="block text-base">Acesso demonstrativo — somente leitura</strong>
+            <span className="mt-1 block">Você pode visualizar os produtos e indicadores. As funções de cadastro, edição, exclusão e upload estão desabilitadas.</span>
+          </div>
+        )}
         {/* BOAS-VINDAS */}
         <div className="rounded-2xl border border-[#dfd2bd] bg-white p-7 shadow-sm">
           <p className="text-sm text-[#82766b]">
@@ -146,7 +153,7 @@ export default async function AdminPage() {
         </div>
 
         {/* CADASTRO */}
-        <ProdutoForm />
+        {!somenteLeitura && <ProdutoForm />}
 
         {/* LISTAGEM */}
         <div className="mt-8 rounded-2xl border border-[#dfd2bd] bg-white p-7">
@@ -157,7 +164,7 @@ export default async function AdminPage() {
               </h3>
 
               <p className="mt-2 text-sm text-[#82766b]">
-                Gerencie os produtos da coleção e escolha os destaques da página inicial.
+                {somenteLeitura ? "Visualização do catálogo e dos detalhes dos produtos." : "Gerencie os produtos da coleção e escolha os destaques da página inicial."}
               </p>
             </div>
 
@@ -234,7 +241,7 @@ export default async function AdminPage() {
                       )}
                     </div>
 
-                    <div className="flex flex-wrap gap-2">
+                    {!somenteLeitura && <div className="flex flex-wrap gap-2">
                       <ProdutoEdicao
                         produto={{
                           id: produto.id,
@@ -252,7 +259,7 @@ export default async function AdminPage() {
                         id={produto.id}
                         nome={produto.nome}
                       />
-                    </div>
+                    </div>}
                   </div>
                 </div>
               ))}
