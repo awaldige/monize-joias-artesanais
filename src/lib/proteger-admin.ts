@@ -27,6 +27,7 @@ export async function obterAdministrador() {
       id: true,
       nome: true,
       email: true,
+      role: true,
     },
   });
 
