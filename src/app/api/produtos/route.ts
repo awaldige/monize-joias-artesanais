@@ -47,10 +47,10 @@ export async function POST(request: NextRequest) {
   try {
     const administrador = await obterAdministrador();
 
-    if (!administrador) {
+    if (!administrador || administrador.role !== "ADMIN") {
       return NextResponse.json(
-        { erro: "Acesso não autorizado." },
-        { status: 401 }
+        { erro: "Acesso não autorizado para esta operação." },
+        { status: administrador ? 403 : 401 }
       );
     }
 
